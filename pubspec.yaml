@@ -2,7 +2,7 @@ name: salmo_do_dia
 description: "Salmo do Dia — versículos bíblicos, orações e mensagens de fé"
 publish_to: 'none'
 
-version: 1.0.0+1
+version: 1.0.0+2
 
 environment:
   sdk: ^3.12.1
