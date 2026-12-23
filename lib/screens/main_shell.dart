@@ -12,6 +12,7 @@ import 'favorites_screen.dart';
 import 'home_screen.dart';
 import 'image_editor_screen.dart';
 import 'settings_screen.dart';
+import '../services/rate_prompt.dart';
 
 /// Casca principal com as 4 abas: Início, Categorias, Favoritos, Mais.
 /// Banner nas listas; intersticial ao trocar de aba (com trava no AdsService);
@@ -29,6 +30,14 @@ class _MainShellState extends State<MainShell> {
   void _select(int i) {
     setState(() => _index = i);
     AdsService.instance.registerActionAndMaybeShow();
+  }
+
+  @override
+  void initState() {
+    super.initState();
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (mounted) RatePrompt.checkOnOpen(context: context);
+    });
   }
 
   @override
