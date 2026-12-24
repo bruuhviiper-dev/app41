@@ -1,8 +1,8 @@
-name: salmo_do_dia
+﻿name: salmo_do_dia
 description: "Salmo do Dia â€” versÃ­culos bÃ­blicos, oraÃ§Ãµes e mensagens de fÃ©"
 publish_to: 'none'
 
-version: 1.0.0+3
+version: 1.0.0+4
 
 environment:
   sdk: ^3.12.1
