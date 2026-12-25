@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+﻿import 'package:flutter/material.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
 
 import '../../core/theme/app_colors.dart';
@@ -44,6 +44,7 @@ class AppBottomNav extends StatelessWidget {
                     icon: items[i].$1,
                     label: items[i].$2,
                     selected: i == currentIndex,
+                    showBadge: i == 3,
                     onTap: () => onTap(i),
                   ),
                 ),
@@ -61,12 +62,14 @@ class _NavItem extends StatelessWidget {
     required this.label,
     required this.selected,
     required this.onTap,
+    this.showBadge = false,
   });
 
   final IconData icon;
   final String label;
   final bool selected;
   final VoidCallback onTap;
+  final bool showBadge;
 
   @override
   Widget build(BuildContext context) {
@@ -81,7 +84,13 @@ class _NavItem extends StatelessWidget {
         child: Column(
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
-            Icon(icon, size: 23, color: color),
+            showBadge
+                ? Badge(
+                    backgroundColor: const Color(0xFF0D9488),
+                    smallSize: 8,
+                    child: Icon(icon, size: 23, color: color),
+                  )
+                : Icon(icon, size: 23, color: color),
             const SizedBox(height: 4),
             Text(label,
                 maxLines: 1,
