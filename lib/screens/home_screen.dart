@@ -8,6 +8,7 @@ import '../core/theme/app_text_styles.dart';
 import '../data/verses.dart';
 import '../l10n/strings.dart';
 import '../services/app_state.dart';
+import '../services/rate_prompt.dart';
 import '../services/share_helper.dart';
 import '../services/verse_image_share.dart';
 import '../shared/widgets/category_grid.dart';
@@ -43,6 +44,7 @@ class _HomeBodyState extends State<HomeBody> {
     final t = T.of(context);
     final messenger = ScaffoldMessenger.of(context);
     final added = context.read<AppState>().toggleFavorite(v.id);
+    if (added) RatePrompt.registerPositiveAction(context: context);
     messenger
       ..hideCurrentSnackBar()
       ..showSnackBar(SnackBar(
@@ -81,7 +83,10 @@ class _HomeBodyState extends State<HomeBody> {
           VerseOfDayCard(
             verse: hero,
             isFavorite: state.isFavorite(hero.id),
-            onShare: () => VerseImageShare.share(context, hero, appName: t.appName),
+            onShare: () {
+              VerseImageShare.share(context, hero, appName: t.appName);
+              RatePrompt.registerPositiveAction(context: context);
+            },
             onToggleFavorite: () => _toggleFavorite(hero),
             onNewVerse: () =>
                 setState(() => _override = VerseData.random(lang)),
@@ -113,7 +118,10 @@ class _HomeBodyState extends State<HomeBody> {
               verse: more[i],
               thumb: VerseData.categoryById(more[i].categoryId).asset,
               isFavorite: state.isFavorite(more[i].id),
-              onShare: () => ShareHelper.shareVerse(more[i], appName: t.appName),
+              onShare: () {
+                ShareHelper.shareVerse(more[i], appName: t.appName);
+                RatePrompt.registerPositiveAction(context: context);
+              },
               onToggleFavorite: () => _toggleFavorite(more[i]),
               onEdit: () => Navigator.of(context).push(
                 MaterialPageRoute(
