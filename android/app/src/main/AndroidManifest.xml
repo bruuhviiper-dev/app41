@@ -49,7 +49,7 @@
         <!-- AdMob App ID real (conta Beggins) -->
         <meta-data
             android:name="com.google.android.gms.ads.APPLICATION_ID"
-            android:value="ca-app-pub-5880219350817278~6857738061" />
+            android:value="ca-app-pub-5880219350817278~3927098609" />
 
         <!-- flutter_local_notifications: reagendar após reboot -->
         <receiver android:exported="false"
