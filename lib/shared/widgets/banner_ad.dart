@@ -19,6 +19,8 @@ class BannerAdWidget extends StatefulWidget {
 class _BannerAdWidgetState extends State<BannerAdWidget> {
   BannerAd? _ad;
   bool _loaded = false;
+  int _retries = 0;
+  static const _maxRetries = 5;
 
   bool get _supported => Platform.isAndroid || Platform.isIOS;
 
@@ -33,9 +35,20 @@ class _BannerAdWidgetState extends State<BannerAdWidget> {
       request: const AdRequest(),
       listener: BannerAdListener(
         onAdLoaded: (_) {
+          _retries = 0;
           if (mounted) setState(() => _loaded = true);
         },
-        onAdFailedToLoad: (ad, err) => ad.dispose(),
+        // Não desiste no 1º no-fill: tenta de novo com backoff.
+        onAdFailedToLoad: (ad, err) {
+          ad.dispose();
+          _ad = null;
+          if (mounted && _retries < _maxRetries) {
+            _retries++;
+            Future.delayed(Duration(seconds: 3 * _retries), () {
+              if (mounted) _load();
+            });
+          }
+        },
       ),
     );
     _ad = ad;
